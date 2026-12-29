@@ -9,7 +9,7 @@ let base: string; // seis proyectos
 let nine: string;
 let three: string;
 
-const SMALL = { width: 900, height: 600 }; // sin placa de video, menos píxeles es menos espera
+const SMALL = { width: 900, height: 600 };
 
 beforeAll(async () => {
   base = await serve(copy());
@@ -34,8 +34,17 @@ const HERE = `document.querySelector(".reel li.here")?.dataset.id`;
 const OPEN = (id: string) => `document.querySelector("main").dataset.id === "${id}" && !document.querySelector("main.opening") && document.querySelector(".work > video").getAttribute("aria-label")`;
 const CENTER: [number, number] = [450, 240];
 
+/** Espera a que un valor de la página no cambie en treinta cuadros seguidos: por ejemplo, a que hayan bajado las imágenes. */
+const steady = (page: Page, value: string) => page.run(`new Promise((done) => {
+  const start = performance.now(); let last = "", same = 0;
+  (function look() {
+    const now = JSON.stringify(${value}); same = now === last ? same + 1 : 0; last = now;
+    if (same > 30 && performance.now() > start + 1500) done(true); else requestAnimationFrame(look);
+  })();
+})`);
+
 async function visit<T>(path: string, todo: (page: Page) => Promise<T>, view: View = SMALL, site = base, live = true): Promise<T> {
-  const page = await chrome.page(view);
+  const page = await chrome.page({ scale: 0.5, ...view }); // sin placa de video, menos píxeles es menos espera
   try {
     await page.goto(site + path);
     if (live) await page.until(LIVE, "que aparezca la escena");
@@ -189,7 +198,7 @@ describe.concurrent("de una página a otra", () => {
       await page.run(`new Promise((done, fail) => {
         new MutationObserver((_, look) => { if (document.querySelector("main.opening")) { look.disconnect(); history.back(); done(true); } })
           .observe(document.body, { childList: true, subtree: true, attributeFilter: ["class"] });
-        setTimeout(() => fail(new Error("Nunca empezó a abrirse")), 10_000);
+        setTimeout(() => fail(new Error("Nunca empezó a abrirse")), 30_000);
         history.forward();
       })`);
       await page.until(`location.pathname === "/"`);
@@ -298,7 +307,7 @@ describe.concurrent("de una página a otra", () => {
         await page.until(`document.querySelector("main.home:not(.coming)")`);
       };
       const kept = () => page.run<number[]>(`[self.createTexture, self.createBuffer, document.querySelectorAll("video").length, document.querySelectorAll("canvas").length]`);
-      await page.run("new Promise((done) => setTimeout(done, 1500))"); // que bajen todas las imágenes
+      await steady(page, "[self.createTexture, self.createBuffer]"); // que bajen todas las imágenes
       await round();
       const first = await kept();
       for (let i = 0; i < 4; i++) await round();
@@ -328,7 +337,7 @@ describe.concurrent("de una página a otra", () => {
     await visit("/", async (page) => {
       const film = (lang: string) => `self.film.currentSrc.includes("quixote-gpt-clip.${lang}") && !self.film.paused`;
       await page.until(`${showing("en")} && ${film("en")}`);
-      await page.run("new Promise((done) => setTimeout(done, 1500))"); // que bajen todas las imágenes
+      await steady(page, "self.kept"); // que bajen todas las imágenes
       const kept = await page.run("self.kept");
       for (const lang of ["es", "en"]) {
         await click(page, "a[hreflang]");
@@ -397,7 +406,7 @@ describe.concurrent("de una página a otra", () => {
       await click(page, ".reel li.here a");
       await page.until(OPEN("quixote-gpt"));
       await page.resize(500, 800);
-      await page.until(`document.querySelector("canvas").width === 500`, "que el dibujo tome el tamaño nuevo");
+      await page.until(`document.querySelector("canvas").width === 500 * devicePixelRatio`, "que el dibujo tome el tamaño nuevo");
       expect(await page.run("document.documentElement.scrollWidth")).toBeLessThanOrEqual(500);
       await page.run("history.back()");
       await page.until(`document.querySelector("main.home:not(.coming)") && ${HERE} === "quixote-gpt"`);

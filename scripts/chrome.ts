@@ -20,6 +20,7 @@ const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 export interface View {
   width: number;
   height: number;
+  scale?: number; // cuántos píxeles se dibujan por punto; 1 si no se dice
   calm?: boolean; // como quien pidió menos movimiento
   bare?: boolean; // sin el JavaScript de la página
   flat?: boolean; // como un equipo sin 3D
@@ -89,7 +90,7 @@ export async function openChrome(): Promise<{ page(view: View): Promise<Page>; c
       socket.send(JSON.stringify({ id, method, params, sessionId }));
     });
 
-  async function page({ width, height, calm = false, bare = false, flat = false, before = "", blocked }: View): Promise<Page> {
+  async function page({ width, height, scale = 1, calm = false, bare = false, flat = false, before = "", blocked }: View): Promise<Page> {
     const { targetId } = await send("Target.createTarget", { url: "about:blank" });
     const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
     const ask = (method: string, params?: object) => send(method, params, sessionId);
@@ -108,7 +109,7 @@ export async function openChrome(): Promise<{ page(view: View): Promise<Page>; c
     await ask("Network.setCacheDisabled", { cacheDisabled: true });
     await ask("Emulation.setFocusEmulationEnabled", { enabled: true }); // así varias pestañas pueden usarse a la vez
     const resize = (width: number, height: number) =>
-      ask("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 600 }) as Promise<void>;
+      ask("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: scale, mobile: width < 600 }) as Promise<void>;
     await resize(width, height);
     const motion = (value: string) => ask("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value }] }) as Promise<void>;
     await motion(calm ? "reduce" : "no-preference");
@@ -135,7 +136,7 @@ export async function openChrome(): Promise<{ page(view: View): Promise<Page>; c
         await run("document.fonts.ready.then(() => true)");
       },
       async until(expression, what = expression) {
-        for (let i = 0; i < 200; i++) {
+        for (const end = Date.now() + 30_000; Date.now() < end; ) {
           if (await run<boolean>(`!!(${expression})`).catch(() => false)) return;
           await wait(50);
         }

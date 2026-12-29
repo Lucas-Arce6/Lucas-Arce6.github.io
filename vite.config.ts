@@ -13,8 +13,8 @@ export default defineConfig(({ mode }) => ({
     license: { fileName: "licenses.md" }, // la licencia de cada librería viaja con el sitio, como piden ellas
   },
   test: {
-    // En GitHub no hay placa de video y el 3D lo dibuja el procesador: menos pruebas a la vez, y más paciencia.
-    maxConcurrency: Math.max(2, Math.min(5, availableParallelism())),
+    // En GitHub no hay placa de video y el 3D lo dibuja el procesador: dos por prueba, y más paciencia.
+    maxConcurrency: Math.max(1, availableParallelism() >> 1),
     testTimeout: process.env.CI ? 180_000 : 60_000,
     hookTimeout: 60_000,
   },
