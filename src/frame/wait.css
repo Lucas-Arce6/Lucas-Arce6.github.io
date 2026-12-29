@@ -1,0 +1,22 @@
+/* La espera de las demos. Vive aislada (shadow DOM), como la barra. */
+:host([over]) { position: absolute; inset: 0; z-index: 2; transition: opacity 0.4s; }
+:host(.gone) { opacity: 0; pointer-events: none; }
+
+div {
+  all: initial;
+  display: flex; flex-direction: column; background: var(--room); color: var(--ink);
+  font: 500 16px/1.35 "Archivo Frame", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased;
+}
+.film { position: relative; height: 100%; container-type: inline-size; }
+/* Un marco del color del proyecto: hay demos con el mismo fondo que su grabación, y esto no es para tocar */
+.film::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--room); pointer-events: none; }
+.film > :is(video, img) { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: 0 0; }
+section { position: relative; box-sizing: border-box; flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding: 13px 18px 15px; }
+p { margin: 0; }
+.left { font-weight: 400; font-variant-numeric: tabular-nums; }
+/* Lo que ya pasó, como una línea que se llena */
+i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: currentColor; transform-origin: 0 0; transition: scale 1s linear; }
+
+.line { border-radius: 9px; overflow: hidden; }
+@container (max-width: 420px) { section { padding: 9px 12px 12px; font-size: 14.5px; } }
+@media (prefers-reduced-motion: reduce) { i { transition: none; } }

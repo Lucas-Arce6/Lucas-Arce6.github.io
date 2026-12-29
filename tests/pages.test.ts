@@ -10,7 +10,7 @@ import { portfolio } from "../src/plugin.ts";
 import { addProject, copy, project, ROOT } from "./content.ts";
 
 const PLAIN: Assets = {
-  js: "/main.js", css: "/main.css", font: "/archivo.woff2", land: "/land.svg", descent: "/descent.svg", head: "",
+  js: "/main.js", css: "/main.css", font: "/archivo.woff2", land: "/land.svg", descent: "/descent.svg", portrait: "/portrait.webp", head: "",
   file: (one, name, lang) => `/media/${one.id}/${name}.${lang}`,
   link: (path) => path,
 };
@@ -97,6 +97,13 @@ test("sobre mí cuenta la experiencia, los estudios, los idiomas y las herramien
   for (const text of ["TallyParcel", "Febrero de 2026 a hoy", "Universidad Nacional del Litoral", "Inglés, A2", "Cloudflare"])
     expect(page).toContain(text);
   expect(page.indexOf("TallyParcel")).toBeLessThan(page.indexOf("VCP"));
+});
+
+test("sobre mí lleva el retrato si está cargado, y el CV no", () => {
+  const made = pages(copy());
+  for (const path of ["/about/", "/es/about/"]) expect(one(made.get(path)!, /<div class="portrait"><img src="([^"]+)" alt="Lucas Arce" width="860" height="958">/)).toBe("/portrait.webp");
+  expect(made.get("/es/cv/")).not.toContain("portrait");
+  expect(pages({ ...copy(), portrait: null }).get("/about/")).not.toContain("portrait");
 });
 
 test("el CV junta todo lo que hay cargado, en el idioma de la página, y se llega desde sobre mí", () => {

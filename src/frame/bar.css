@@ -1,0 +1,36 @@
+/* La barra de las demos: el mismo encabezado que la página del proyecto, más bajo. Vive aislada (shadow DOM). Lo único que
+   igual entraría son los estilos que se heredan, y por eso cada pieza arranca de cero con `all: initial`. */
+nav {
+  all: initial;
+  box-sizing: border-box; display: flex; align-items: center; gap: 4px; height: var(--frame-bar); padding: 0 clamp(18px, 2.8vw, 44px);
+  background: var(--room); color: var(--ink);
+  font: 500 16px/1.2 "Archivo Frame", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased;
+}
+a, button { box-sizing: border-box; display: flex; align-items: center; min-height: 44px; margin: 0; padding: 0 12px; border: 0; background: none; color: inherit; font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; }
+nav > :last-child { margin-right: -12px; }
+.home { gap: 10px; margin: 0 auto 0 -8px; padding: 0 8px 0 0; }
+.home svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+.home b { display: block; font-size: 18px; font-weight: 680; font-stretch: 112%; letter-spacing: -0.01em; }
+.home i { display: block; margin-top: 1px; font-size: 14px; font-weight: 400; font-style: normal; }
+.short { display: none; }
+:is(a, button):hover { text-decoration: underline 2px; text-underline-offset: 6px; }
+.home:hover { text-decoration: none; }
+.home:hover svg { transform: translateX(-3px); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; border-radius: 8px; }
+
+@media (max-width: 640px) {
+  nav { gap: 0; padding: 0 12px; }
+  a, button { padding: 0 8px; }
+  nav > :last-child { margin-right: -8px; }
+  .home { gap: 4px; margin-left: -8px; padding: 0 4px 0 0; }
+  .home b { font-size: 16px; }
+  .home i { font-size: 12.5px; font-stretch: 88%; }
+  .long { display: none; }
+  .short { display: inline; }
+}
+@media (max-width: 359px) {
+  nav { font-size: 15px; font-stretch: 88%; }
+  a, button { padding: 0 6px; }
+  .home svg { width: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .home svg { transition: none; } }

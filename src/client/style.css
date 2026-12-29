@@ -117,6 +117,10 @@ main { position: relative; min-width: 0; }
 .hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: min(calc(100svh - 90px), 860px); padding: clamp(24px, 7vh, 80px) var(--pad) var(--pad); }
 .hero .land { height: auto; aspect-ratio: 4; min-height: 300px; }
 .intro { max-width: 700px; }
+.portrait ~ .intro { max-width: min(700px, 56%); }
+/* El retrato sale de atrás de las montañas: abajo se pierde de a poco. */
+.portrait { position: absolute; z-index: -1; top: clamp(0px, 3vh, 40px); right: clamp(0px, 2vw, 40px); }
+.portrait img { width: auto; height: min(66vh, 600px, 42vw); mask-image: linear-gradient(#000 62%, transparent 97%); }
 .intro h1 { font-size: clamp(32px, 4.2vw, 62px); margin-bottom: 22px; }
 .intro p { max-width: 58ch; margin-bottom: 14px; }
 .intro .actions { margin-top: 24px; }
@@ -232,6 +236,9 @@ main { position: relative; min-width: 0; }
   .rows i, .rows .screen, .list .controls { display: none; }
   .hero { min-height: 0; }
   .hero { justify-content: flex-start; padding-bottom: 270px; }
+  .portrait ~ .intro { max-width: 700px; }
+  .portrait { position: static; align-self: flex-start; width: clamp(124px, 20vw, 168px); aspect-ratio: 1; margin-bottom: 22px; border-radius: 14px; overflow: hidden; background: linear-gradient(#0f5f66, var(--tide)); }
+  .portrait img { width: 193%; max-width: none; height: auto; margin-left: -57%; mask-image: none; } /* más de cerca: la cara */
   .hero .land { aspect-ratio: auto; height: 300px; object-position: 78% 100%; }
   .note { align-self: stretch; max-width: none; margin-top: 34px; padding: 0; background: none; }
   .list > .land { opacity: 0.25; }

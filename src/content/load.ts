@@ -6,6 +6,7 @@ import { type Content, type Entry, type Lang, LANGS, type Media, type Project, t
 /** Los archivos de un proyecto que cambian con el idioma, como sus textos. */
 export const posterName = (lang: Lang) => `poster.${lang}.jpg`;
 export const clipName = (lang: Lang) => `clip.${lang}.mp4`;
+export const PORTRAIT = "portrait.webp";
 
 /** Ancho y alto de un JPEG: están en el bloque que abre la imagen comprimida (SOF). */
 function jpegSize(bytes: Buffer): [number, number] {
@@ -28,6 +29,11 @@ function mp4Size(bytes: Buffer): [number, number] {
     if (size[0] && size[1]) return size;
   }
   return [0, 0];
+}
+
+/** Ancho y alto de un WebP con transparencia: están en su primer bloque (VP8X), menos uno. */
+function webpSize(bytes: Buffer): [number, number] {
+  return bytes.toString("latin1", 8, 16) === "WEBPVP8X" ? [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1] : [0, 0];
 }
 
 function media(path: string, size: (bytes: Buffer) => [number, number]): Media | null {
@@ -79,5 +85,5 @@ export function loadContent(folder: string): Content {
     const data = read<Entry>(`experience/${name}`);
     return data ? [{ ...data, id: name.replace(/\.json$/, "") }] : [];
   });
-  return { site: read<Site>("site.json") ?? ({} as Site), projects, entries, unreadable };
+  return { site: read<Site>("site.json") ?? ({} as Site), portrait: media(join(folder, PORTRAIT), webpSize), projects, entries, unreadable };
 }

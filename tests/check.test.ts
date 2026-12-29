@@ -55,6 +55,12 @@ describe("el control dice qué falta y dónde", () => {
     expect(broken((c) => void (poster(c).es!.width = 620))).toMatch(/digit-lens.*poster\.es\.jpg \(620x620\).*poster\.en\.jpg \(1080x620\)/);
   });
 
+  test("un retrato demasiado pesado o que no es un WebP con transparencia, pero no que falte", () => {
+    expect(broken((c) => void (c.portrait!.bytes = 400_000))).toMatch(/^portrait\.webp pesa 400 KB/);
+    expect(broken((c) => void (c.portrait!.width = 0))).toMatch(/^portrait\.webp no se puede leer/);
+    expect(broken((c) => void (c.portrait = null))).toBe("");
+  });
+
   test("un archivo que nadie usa", () => {
     expect(broken((c) => void project(c, "digit-lens").extra.push("viejo.mp4"))).toMatch(/digit-lens.*viejo\.mp4/);
   });

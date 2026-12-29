@@ -1,6 +1,6 @@
 /** El control de `content/`: una frase por cada cosa que falta o está mal. Sin problemas, una lista vacía. */
 import { contrast, inkOn } from "./color.ts";
-import { clipName, posterName } from "./load.ts";
+import { clipName, PORTRAIT, posterName } from "./load.ts";
 import { type Content, type Entry, LANGS, type Media, type Project } from "./types.ts";
 
 export const MAX_GALLERY = 8;
@@ -189,6 +189,7 @@ export function checkContent(content: Content, today = new Date()): string[] {
 
   return [
     ...content.unreadable,
+    ...(content.portrait ? checkMedia(PORTRAIT, content.portrait, MAX_POSTER) : []),
     ...siteSaid.map((said) => `site.json: ${said}`),
     ...projects.flatMap((one) => named("proyecto", one.id, one, (project) => checkProject(project, today))),
     ...entries.flatMap((one) => named("experiencia", one.id, one, checkEntry)),

@@ -26,6 +26,10 @@ carpeta con sus textos, una captura y un video corto, y sumar uno no toca el có
   the ground. Opening a project stretches its screen into the next page while the browser fetches it, without a reload.
 - **It steps aside when it can't keep up.** Reduced motion, no WebGL, a graphics card that resets or a slow computer all get a
   flat gallery with the same content. Whoever asks for reduced motion sees no video until they press play.
+- **The demos wear the same frame.** The build also makes [`/frame.js`](src/frame/frame.ts), which each demo loads from its own
+  repo: a bar in the project's color that leads back here, to the project's page and to its code, and changes the language.
+  While a demo loads Python or wakes up a free server, it shows the project's recording and about how long is left. A demo
+  that can't find the file works on its own.
 - **The mountains are drawn by a formula,** not by an image editor. On the About page, the white line is a real gradient
   descent running down that same surface: the way a model learns.
 
@@ -73,6 +77,12 @@ La orden crea el archivo en borrador, con todos sus campos, y dice qué completa
    galería, y la imagen es el primer cuadro del video: así uno pasa al otro sin salto.
 2. Borrá la línea `"draft": true` y corré `npm run check`: nombra lo que falte.
 3. Miralo con `npm run dev`.
+4. Si el proyecto tiene una demo en este mismo dominio, ponele la barra. Va lo primero de `<body>`, y solo en la versión
+   publicada: `<script src="/frame.js" data-project="nombre-del-proyecto"></script>`. Lo que la demo tiene que hacer con ella
+   está contado en [`src/frame/frame.ts`](src/frame/frame.ts).
+
+El retrato de "Sobre mí" es `content/portrait.webp`, una foto con el fondo transparente. Es opcional: sin ese archivo, la página
+va sin foto.
 
 Para terminar un trabajo o un estudio, se le pone la fecha en `"end"`. Con más de ocho proyectos, la galería muestra los que
 tengan `"featured": true`, y la lista los muestra todos.

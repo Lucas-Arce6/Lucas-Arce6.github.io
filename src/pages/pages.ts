@@ -19,6 +19,7 @@ export interface Assets {
   font: string;
   land: string;
   descent: string;
+  portrait: string;
   head: string; // lo que Vite suma en desarrollo
   file: (project: Project, name: "poster" | "clip", lang: Lang) => string;
   link: (path: string) => string;
@@ -127,7 +128,8 @@ function about(content: Content, lang: Lang, assets: Assets): Page {
     share: "home",
     main: html`<main id="main" class="about">
 <div class="hero"><img class="land" src="${assets.descent}" alt="" loading="lazy">
-<div class="intro"><h1>${site[lang].headline}</h1>
+${content.portrait && html`<div class="portrait"><img src="${assets.portrait}" alt="${site.name}" width="${content.portrait.width}" height="${content.portrait.height}"></div>
+`}<div class="intro"><h1>${site[lang].headline}</h1>
 ${site[lang].about.map((text) => html`<p>${text}</p>
 `)}<p class="actions"><a class="button" href="${site.linkedin}">LinkedIn</a> <a class="button line" href="${site.github}">GitHub</a> <a class="button line" href="${assets.link(`${prefix(lang)}/cv/`)}">${say.cv}</a></p></div>
 <p class="note">${say.descent}</p></div>

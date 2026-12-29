@@ -75,6 +75,7 @@ export interface Site {
 }
 
 export interface Content {
+  portrait: Media | null; // tu foto, sin fondo: si no está, "Sobre mí" va sin ella
   site: Site;
   projects: Project[];
   entries: Entry[];
