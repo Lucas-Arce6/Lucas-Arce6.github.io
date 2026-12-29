@@ -102,12 +102,16 @@ async function walk(view: { width: number; height: number }, site: string, todo:
 const LIVE = `document.documentElement.classList.contains("live")`;
 const click = (page: Page, selector: string) => page.run(`document.querySelector(${JSON.stringify(selector)}).click()`);
 
-/** De qué proyecto puede ser la imagen que se ve al centro, comparando los colores de una grilla de 8 por 5.
- * Devuelve la más parecida y las que casi empatan: los dos proyectos de autos corren en la misma pista. */
+/** De qué proyecto puede ser la imagen que se ve al centro, comparando los colores de una grilla de 16 por 10.
+ * Pesa más el tono que el brillo: la escena les pone luz y sombra a las imágenes, y sin eso dos hojas claras se
+ * confunden. Devuelve la más parecida y las que casi empatan: los dos proyectos de autos corren en la misma pista. */
 const CENTER_LOOKS_LIKE = (photo: string) => `(async () => {
   const grid = (picture, left, top, width, height) => {
-    const pen = new OffscreenCanvas(8, 5).getContext("2d"); pen.imageSmoothingQuality = "high";
-    pen.drawImage(picture, left, top, width, height, 0, 0, 8, 5); return pen.getImageData(0, 0, 8, 5).data;
+    const pen = new OffscreenCanvas(16, 10).getContext("2d"); pen.imageSmoothingQuality = "high";
+    pen.drawImage(picture, left, top, width, height, 0, 0, 16, 10);
+    const { data } = pen.getImageData(0, 0, 16, 10), tones = [];
+    for (let i = 0; i < data.length; i += 4) tones.push(data[i] - data[i + 1], data[i + 2] - data[i + 1], data[i + 1] * 0.4);
+    return tones;
   };
   const picture = await createImageBitmap(await (await fetch("data:image/png;base64,${photo}")).blob());
   const box = document.querySelector(".reel li.here .screen").getBoundingClientRect();

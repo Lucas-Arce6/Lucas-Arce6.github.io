@@ -71,5 +71,5 @@ window.demoFrame?.wait(box: HTMLElement, what: "python" | "server", options?: { 
 - [x] Implementarlo y mirarlo. Commit.
 
 ### Cierre
-- [ ] Las seis en compu y celular, en los dos idiomas, desde el portfolio y de vuelta. Tests de cada proyecto y revisión final.
-- [ ] Mostrárselo a Lucas. Con su OK: primero el portfolio (tiene que estar `/frame.js`), después un pull request por demo.
+- [x] Las seis en compu y celular, en los dos idiomas, desde el portfolio y de vuelta. Tests de cada proyecto y revisión final.
+- [x] Mostrárselo a Lucas. Con su OK: primero el portfolio (tiene que estar `/frame.js`), después un pull request por demo.
