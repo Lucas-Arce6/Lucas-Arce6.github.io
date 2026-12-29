@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { openChrome, type Page } from "../scripts/chrome.ts";
 import { addProject, copy, real } from "./content.ts";
-import { serve, SIZES, tidy } from "./site.ts";
+import { serve, SIZES, still, tidy } from "./site.ts";
 
 let chrome: Awaited<ReturnType<typeof openChrome>>;
 let base: string;
@@ -68,19 +68,6 @@ const JUDGE = (photo: string) => `(async () => {
   document.querySelector("#sin-letras").remove();
   return bad;
 })()`;
-
-/** Espera a que la escena se quede quieta, tres fotos seguidas iguales y distintas de `old`, y devuelve esa foto. */
-async function still(page: Page, old = ""): Promise<string> {
-  let before = "";
-  for (let i = 0, same = 0; i < 40; i++) {
-    const now = (await page.photo()).toString("base64");
-    same = now === before && now !== old ? same + 1 : 0;
-    if (same === 2) return now;
-    before = now;
-    await page.run("new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))).then(() => true)"); // dos cuadros, tarden lo que tarden
-  }
-  throw new Error("La escena nunca se queda quieta");
-}
 
 async function unreadable(page: Page): Promise<string[]> {
   const lettered = await still(page);

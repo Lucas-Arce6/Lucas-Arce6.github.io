@@ -19,7 +19,19 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}  # un despliegue a medias no se corta
 
 jobs:
-  build:
+  test:
+    # Las del 3D son pesadas sin placa de video: cada grupo corre en su propia máquina, los tres a la vez.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: gallery
+            files: tests/stage.test.ts
+          - name: legibility
+            files: tests/legible.test.ts
+          - name: everything else
+            files: --exclude tests/stage.test.ts --exclude tests/legible.test.ts
+    name: test (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -29,7 +41,18 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test
+      - run: npm test -- ${{ matrix.files }}
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38  # v6.5.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
       - run: npm run build
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
@@ -38,7 +61,7 @@ jobs:
   deploy:
     # Mientras el repo sea privado, no publica nada.
     if: ${{ github.ref == 'refs/heads/main' && !github.event.repository.private }}
-    needs: build
+    needs: [test, build]
     runs-on: ubuntu-latest
     permissions:
       pages: write

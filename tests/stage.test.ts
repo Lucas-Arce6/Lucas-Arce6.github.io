@@ -2,7 +2,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { openChrome, type Page, type View } from "../scripts/chrome.ts";
 import { addProject, copy } from "./content.ts";
-import { serve, SIZES, tidy } from "./site.ts";
+import { serve, SIZES, still, tidy } from "./site.ts";
 
 let chrome: Awaited<ReturnType<typeof openChrome>>;
 let base: string; // seis proyectos
@@ -244,11 +244,9 @@ describe.concurrent("de una página a otra", () => {
       await page.until(`document.querySelector("main.list")`);
       // Un tirón de un segundo a mitad de camino: el cuadro que sigue ya es el del final.
       await page.run("new Promise((done) => setTimeout(done, 250)).then(() => { const end = performance.now() + 1000; while (performance.now() < end); return true; })");
-      await new Promise((done) => setTimeout(done, 1500));
-      const left = (await page.photo("png")).toString("base64");
+      const left = await still(page);
       await page.run(`dispatchEvent(new Event("resize"))`); // obliga a dibujar de nuevo
-      await new Promise((done) => setTimeout(done, 1000));
-      expect((await page.photo("png")).toString("base64") === left, "en un celular, la cinta quedaba dibujada detrás de la lista").toBe(true);
+      expect(await still(page) === left, "en un celular, la cinta quedaba dibujada detrás de la lista").toBe(true);
     }, { width: 390, height: 844 });
   });
 

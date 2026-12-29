@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { build, preview, type PreviewServer } from "vite";
-import type { View } from "../scripts/chrome.ts";
+import type { Page, View } from "../scripts/chrome.ts";
 import type { Content } from "../src/content/types.ts";
 import { portfolio } from "../src/plugin.ts";
 import { ROOT } from "./content.ts";
@@ -31,4 +31,17 @@ export async function serve(content: Content): Promise<string> {
 export async function tidy(): Promise<void> {
   for (const server of servers.splice(0)) await server.close();
   for (const folder of outDirs.splice(0)) rmSync(folder, { recursive: true, force: true });
+}
+
+/** Espera a que la escena se quede quieta, tres fotos seguidas iguales y distintas de `old`, y devuelve esa foto. */
+export async function still(page: Page, old = ""): Promise<string> {
+  let before = "";
+  for (let i = 0, same = 0; i < 40; i++) {
+    const now = (await page.photo()).toString("base64");
+    same = now === before && now !== old ? same + 1 : 0;
+    if (same === 2) return now;
+    before = now;
+    await page.run("new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))).then(() => true)"); // dos cuadros, tarden lo que tarden
+  }
+  throw new Error("La escena nunca se queda quieta");
 }
