@@ -1,0 +1,35 @@
+{
+  "published": "2026-12-27",
+  "color": "#b3200f",
+  "demo": "https://lucas-arce6.github.io/invoice-inbox/",
+  "code": "https://github.com/Lucas-Arce6/invoice-inbox",
+  "stack": ["Python", "n8n", "FastAPI", "SQL", "PostgreSQL", "Qwen3.5-4B", "React", "TypeScript", "Docker", "GitHub Actions"],
+  "en": {
+    "title": "Invoices checked before anyone pays",
+    "result": "Of 150 new invoices, 46 went through alone, none with a mistake.",
+    "topic": "Invoice automation",
+    "what": "An invoice arrives by email, an AI model reads it, plain code checks every number and a person signs. It ends up as a draft in the accounting program.",
+    "how": "n8n moves the emails and the files. A model that runs on my computer (Qwen3.5-4B) reads each invoice, and nine checks in Python decide whether something looks wrong. The review page is React and TypeScript.",
+    "found": "One trap out of 30 fooled the model in its exam: hidden text that dictated a due date. So a person always signs, and the page now warns when nothing can be seen where a value should be.",
+    "facts": [
+      ["Invoices in the test", "150"],
+      ["Went through alone", "46, no mistakes"],
+      ["Would have failed without the checks", "96"],
+      ["Running cost", "None, one computer"]
+    ]
+  },
+  "es": {
+    "title": "Facturas controladas antes de pagar",
+    "result": "De 150 facturas nuevas, 46 pasaron solas, ninguna con errores.",
+    "topic": "Automatización de facturas",
+    "what": "Llega una factura por mail, un modelo de IA la lee, código común controla cada número y una persona firma. Termina como borrador en el programa contable.",
+    "how": "n8n mueve los mails y los archivos. Un modelo que corre en mi compu (Qwen3.5-4B) lee cada factura, y nueve controles en Python deciden si algo no cierra. La página de revisión es React y TypeScript.",
+    "found": "Una trampa de 30 engañó al modelo en su examen: un texto escondido que dictaba un vencimiento. Por eso siempre firma una persona, y ahora la página avisa cuando no se ve nada donde debería haber un dato.",
+    "facts": [
+      ["Facturas de la prueba", "150"],
+      ["Pasaron solas", "46, sin errores"],
+      ["Habrían fallado sin los controles", "96"],
+      ["Costo de uso", "Ninguno, una sola compu"]
+    ]
+  }
+}

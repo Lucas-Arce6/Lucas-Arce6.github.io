@@ -1,0 +1,35 @@
+{
+  "published": "2026-12-25",
+  "color": "#8fb4dc",
+  "demo": "https://lucas-arce6.github.io/text-to-sql-qlora/",
+  "code": "https://github.com/Lucas-Arce6/text-to-sql-qlora",
+  "stack": ["Python", "PyTorch", "Hugging Face", "PEFT", "TRL", "FastAPI", "SQL", "GitHub Actions"],
+  "en": {
+    "title": "The same SQL exam, before and after",
+    "result": "From 151 to 183 right out of 200, trained on a gaming card.",
+    "topic": "LLM fine-tuning",
+    "what": "You ask a database a question in English and a small language model writes the query. The page shows its whole exam, before and after training.",
+    "how": "Qwen3-1.7B fine-tuned with QLoRA on 15,000 solved questions, in 64 minutes on a 6 GB gaming card. Every answer is graded by running the query, not by comparing the text.",
+    "found": "On a database unlike the ones it studied, the gain could be luck, and a bigger model does better there with no training. The course also taught it a bad habit: using tables it doesn’t need.",
+    "facts": [
+      ["Before", "151 of 200"],
+      ["After", "183 of 200"],
+      ["Training", "64 min, RTX 2060"],
+      ["A model almost 5 times bigger, untrained", "175 of 200"]
+    ]
+  },
+  "es": {
+    "title": "El mismo examen de SQL, antes y después",
+    "result": "De 151 a 183 bien sobre 200, entrenado en una placa de juegos.",
+    "topic": "Ajuste de un LLM",
+    "what": "Le hacés una pregunta en inglés a una base de datos y un modelo de lenguaje chico escribe la consulta. La página muestra su examen entero, antes y después de entrenarlo.",
+    "how": "Qwen3-1.7B ajustado con QLoRA sobre 15.000 preguntas resueltas, en 64 minutos y en una placa de juegos de 6 GB. Cada respuesta se corrige corriendo la consulta, no comparando el texto.",
+    "found": "En una base distinta a las que estudió, la mejora puede ser suerte, y ahí a un modelo más grande le va mejor sin entrenar. El curso también le enseñó un mal hábito: usar tablas que no necesita.",
+    "facts": [
+      ["Antes", "151 de 200"],
+      ["Después", "183 de 200"],
+      ["Entrenamiento", "64 min, RTX 2060"],
+      ["Un modelo casi 5 veces más grande, sin entrenar", "175 de 200"]
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Lucas Arce",
+  "url": "https://lucas-arce6.github.io",
+  "place": "Santa Fe, Argentina",
+  "opensWith": "quixote-gpt",
+  "linkedin": "https://www.linkedin.com/in/arce-lucas",
+  "github": "https://github.com/Lucas-Arce6",
+  "alsoUses": ["Git", "Claude Code"],
+  "en": {
+    "role": "Python and AI developer",
+    "headline": "I build AI models and the software around them",
+    "about": [
+      "I’m Lucas Arce, a junior Python and AI developer from Santa Fe, Argentina. I work with Claude Code: I define the problem, write the spec for each stage, review what it delivers and check it with tests.",
+      "I’m looking for a junior role in Python, AI or software development, remote or in Santa Fe."
+    ],
+    "languages": ["Spanish, native", "English, A2"]
+  },
+  "es": {
+    "role": "Desarrollador de Python e IA",
+    "headline": "Construyo modelos de IA y el software que los rodea",
+    "about": [
+      "Soy Lucas Arce, desarrollador junior de Python e IA, de Santa Fe, Argentina. Trabajo con Claude Code: defino el problema, especifico cada etapa, reviso lo que entrega y lo compruebo con tests.",
+      "Busco un puesto junior de Python, IA o desarrollo de software, remoto o en Santa Fe."
+    ],
+    "languages": ["Español, nativo", "Inglés, A2"]
+  }
+}

@@ -1,0 +1,51 @@
+name: site
+
+# Prueba el sitio en un navegador de verdad y lo arma, en cada pull request. Lo que llega a main, además, se publica en
+# GitHub Pages: si una prueba falla, queda en pie el sitio de antes.
+# La primera vez, en este orden: hacer público el repo, Settings → Pages → Source: "GitHub Actions", y Actions → site → Run
+# workflow, porque hacerlo público no lo dispara.
+# Cada acción va fijada a una versión exacta (el código largo), para que nadie pueda cambiarla por otra con el mismo nombre.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}  # un despliegue a medias no se corta
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38  # v6.5.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
+        with:
+          path: dist
+
+  deploy:
+    # Mientras el repo sea privado, no publica nada.
+    if: ${{ github.ref == 'refs/heads/main' && !github.event.repository.private }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

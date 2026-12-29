@@ -1,0 +1,293 @@
+/* Archivo, verde petróleo y el color de cada proyecto. Las salas de los proyectos pisan --room y --ink. */
+@font-face {
+  font-family: Archivo;
+  src: url("./fonts/Archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  --night: #052a33;
+  --tide: #0b4a52;
+  --foam: #f3fbf7;
+  --mist: #bfe3da;
+  --room: var(--night);
+  --ink: var(--foam);
+  --pad: clamp(18px, 2.8vw, 44px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --faint: color-mix(in srgb, currentColor 30%, transparent);
+  background: var(--room);
+  color: var(--ink);
+  scrollbar-color: color-mix(in srgb, var(--ink) 50%, var(--room)) var(--room);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font: 400 17px/1.5 Archivo, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+ol, ul { list-style: none; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3 { font-weight: 620; font-stretch: 112%; letter-spacing: -0.022em; line-height: 1.05; text-wrap: balance; overflow-wrap: anywhere; }
+p, li, dd { text-wrap: pretty; overflow-wrap: break-word; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+h1:focus-visible { outline: none; } /* recibe el foco al cambiar de página, pero no es un control */
+
+.skip { position: absolute; left: var(--pad); top: -80px; z-index: 9; padding: 12px 18px; background: var(--foam); color: var(--night); border-radius: 0 0 9px 9px; }
+.skip:focus { top: 0; }
+
+/* Encabezado */
+header { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: calc(var(--pad) * 0.8) var(--pad); }
+.brand { font-size: 15px; font-weight: 400; font-stretch: 100%; letter-spacing: 0; line-height: 1.25; }
+.brand a { display: block; margin-block: -6px; padding-block: 6px; font-size: 18px; font-weight: 680; font-stretch: 112%; letter-spacing: -0.01em; text-decoration: none; }
+nav { display: flex; gap: 4px; margin: -9.75px -12px; } /* el menú, a la altura del nombre */
+nav a { padding: 9px 12px; font-size: 16px; font-weight: 500; text-decoration: none; }
+nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* Botones */
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.button { display: inline-block; padding: 13px 20px; border-radius: 9px; background: var(--ink); color: var(--room); font-weight: 600; font-size: 16px; line-height: 1.2; text-decoration: none; transition: background 0.2s; }
+.button:hover { background: color-mix(in srgb, var(--ink) 84%, var(--room)); }
+.button.line { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.button.line:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.round { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--room) 72%, transparent); color: inherit; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--faint); transition: box-shadow 0.2s; }
+.round:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
+.round:disabled { opacity: 0.4; cursor: default; }
+.round svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* El cielo y las montañas, detrás de todo */
+body:has(.land) { background: linear-gradient(var(--night), var(--tide) 62%, #07333c); }
+.land { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; width: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; }
+main { position: relative; min-width: 0; }
+.home, .list, .about .hero, .lost { isolation: isolate; }
+
+/* La pantalla de un proyecto: su imagen y, cuando toca, su video encima */
+.screen { position: relative; display: block; overflow: hidden; border-radius: 14px; background: var(--tide); }
+.screen img, .screen video { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.screen video { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s; }
+.screen video.ready { opacity: 1; }
+
+/* Inicio: una fila que se desliza */
+.home { display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.home > .land { height: 58%; opacity: 0.5; }
+/* Todas las pantallas apoyan en la misma línea: --slot es el alto que les toca, sea cual sea su forma. */
+.reel { --most: calc(100vw - var(--pad) * 2 - 34px); --slot: min(clamp(200px, calc(100svh - 388px), 620px), calc(var(--most) / 1.45)); display: flex; align-items: flex-start; gap: clamp(18px, 2.4vw, 40px); overflow-x: auto; padding: 8px var(--pad) 26px; scroll-padding-inline: var(--pad); scroll-snap-type: x mandatory; }
+.js:not(.stage) .reel { scrollbar-width: none; } /* sin los botones, la barra es la manera de avanzar con el mouse */
+.reel li { --wide: min(calc(var(--slot) * var(--shape)), var(--most)); flex: none; width: var(--wide); scroll-snap-align: start; scroll-snap-stop: always; }
+.reel a { display: grid; grid-template-rows: var(--slot) auto; align-items: end; text-decoration: none; border-radius: 14px; }
+.reel .screen { aspect-ratio: var(--shape); box-shadow: 0 30px 60px -24px rgb(0 20 26 / 0.7); }
+.reel h2 { margin-top: 20px; font-size: clamp(25px, 2.9vw, 44px); }
+.reel p { margin-top: 8px; font-size: clamp(16px, 1.3vw, 19px); color: var(--mist); max-width: 56ch; }
+.reel a .button { display: none; } /* en la plana, la pantalla entera se ve como lo que es: un link */
+.reel li:last-child { margin-right: calc(100vw - var(--pad) * 2 - var(--wide)); }
+.js:not(.stage) .reel .screen { transition: filter 0.4s; }
+.js:not(.stage) .reel :is(h2, p) { transition: opacity 0.4s; }
+.js:not(.stage) .reel li:not(.here, :hover, :focus-within) .screen { filter: brightness(0.55); }
+.js:not(.stage) .reel li:not(.here, :hover, :focus-within) :is(h2, p) { opacity: 0.78; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0 var(--pad) calc(var(--pad) * 0.8); }
+.controls[hidden] { display: none; }
+.controls [data-pause] svg + svg, .controls .paused svg:first-child { display: none; }
+.controls .paused svg + svg { display: block; }
+.ticks { display: flex; margin-left: 6px; }
+.ticks i { padding: 12px 4px; cursor: pointer; }
+.ticks i::before { content: ""; display: block; width: 26px; height: 3px; border-radius: 2px; background: currentColor; opacity: 0.35; transition: width 0.45s var(--ease), opacity 0.3s; }
+.ticks .on::before { width: 54px; opacity: 1; }
+
+/* Lista: el video del señalado, al costado */
+.list { padding: clamp(20px, 6vh, 64px) var(--pad) calc(var(--pad) * 2); }
+.list > .land { position: fixed; height: 46vh; opacity: 0.4; }
+.list h1 { font-size: 19px; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--mist); margin-bottom: 14px; }
+.rows { width: min(52%, 760px); }
+.rows a { display: grid; grid-template-columns: 1fr auto; gap: 3px 20px; padding: 15px 0 16px; border-top: 1px solid var(--faint); text-decoration: none; }
+.rows b { font-size: clamp(20px, 1.85vw, 28px); font-weight: 600; font-stretch: 108%; letter-spacing: -0.015em; line-height: 1.15; }
+.rows span { color: var(--mist); font-size: 16px; }
+.rows a > span { grid-area: 2 / 1; }
+.rows i { grid-area: 1 / 2; padding-top: 4px; font-style: normal; font-size: 15px; color: var(--mist); }
+.rows li:hover b, .rows a:focus-visible b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.rows .screen { position: fixed; right: var(--pad); top: 50%; width: calc(42vw - var(--pad)); translate: 0 -50%; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0s 0.35s; pointer-events: none; }
+.rows li:is(:hover, :focus-within) .screen, .rows:not(:hover, :focus-within) li:first-child .screen { opacity: 1; visibility: visible; transition: opacity 0.35s; }
+.list .controls { position: fixed; right: var(--pad); bottom: var(--pad); padding: 0; }
+
+/* Sobre mí */
+.hero { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: min(calc(100svh - 90px), 860px); padding: clamp(24px, 7vh, 80px) var(--pad) var(--pad); }
+.hero .land { height: auto; aspect-ratio: 4; min-height: 300px; }
+.intro { max-width: 700px; }
+.intro h1 { font-size: clamp(32px, 4.2vw, 62px); margin-bottom: 22px; }
+.intro p { max-width: 58ch; margin-bottom: 14px; }
+.intro .actions { margin-top: 24px; }
+.note { align-self: flex-end; max-width: 36ch; padding: 10px 14px; border-radius: 9px; background: rgb(5 42 51 / 0.86); font-size: 15px; line-height: 1.4; color: var(--mist); }
+.facts { background: var(--night); padding: clamp(40px, 8vh, 90px) var(--pad); display: grid; gap: clamp(44px, 8vh, 84px); }
+.facts section { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr); gap: 20px 5vw; max-width: 1320px; }
+.facts h2 { font-size: clamp(24px, 2.2vw, 32px); }
+.entries { display: grid; gap: 34px; }
+.entries > li { display: grid; grid-template: "when role" "when place" "when tasks" / 190px minmax(0, 1fr); column-gap: 28px; }
+.when { grid-area: when; color: var(--mist); font-size: 16px; padding-top: 2px; }
+.entries h3 { grid-area: role; font-size: 22px; font-stretch: 106%; letter-spacing: -0.012em; line-height: 1.2; }
+.place { grid-area: place; margin: 3px 0 9px; font-weight: 500; color: var(--mist); }
+.place a { text-underline-offset: 4px; }
+.entries ul { grid-area: tasks; display: grid; gap: 5px; max-width: 64ch; padding-left: 18px; list-style: "–\2002"; }
+.entries ul li::marker { color: var(--mist); }
+.facts dl { display: grid; gap: 20px; }
+.facts dt { color: var(--mist); font-size: 16px; }
+.facts dl div:first-child dd { font-size: clamp(20px, 1.9vw, 27px); font-weight: 560; font-stretch: 106%; letter-spacing: -0.012em; line-height: 1.32; }
+.plain { font-size: 18px; }
+
+/* CV: una hoja clara, para leer y para imprimir */
+.cv { width: min(100% - var(--pad) * 2, 860px); margin: clamp(12px, 4vh, 40px) auto calc(var(--pad) * 2); }
+.cv .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 30px; }
+.cv h1 { font-size: clamp(38px, 6vw, 60px); }
+.cv .head p { margin-top: 6px; font-size: 21px; }
+.contact { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 16px; }
+.cv li a, .cv h3 a { text-underline-offset: 3px; }
+.contact a, .place a, .cv h3 a { padding-block: 6px; } /* más lugar para el dedo, sin mover los renglones */
+.cv section { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 26px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--faint); }
+.cv h2 { font-size: 19px; font-stretch: 106%; letter-spacing: -0.01em; line-height: 1.3; }
+.cv section p + p { margin-top: 5px; }
+.cv .entries, .projects { gap: 18px; }
+.cv .entries > li { grid-template: "role when" "place when" "tasks tasks" / minmax(0, 1fr) auto; column-gap: 20px; }
+.cv .when { margin: 0; padding: 0; line-height: 1.45; }
+.cv h3 { font-size: 18px; font-stretch: 104%; letter-spacing: -0.01em; line-height: 1.3; }
+.cv h3 span { margin-left: 0.35em; font-weight: 400; font-stretch: 100%; }
+.cv .place { margin: 0; }
+.cv .entries ul { margin-top: 5px; gap: 3px; }
+.cv .entries ul li::marker { color: inherit; }
+.projects { display: grid; }
+.cv :is(.when, .place, .stack) { color: color-mix(in srgb, var(--ink) 76%, var(--room)); font-size: 16px; }
+.cv .plain { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: inherit; }
+
+/* Un proyecto, en su sala */
+.work { --side: max(var(--pad), calc((100% - 1240px) / 2)); }
+.work .head { display: grid; grid-template-columns: 1.45fr 1fr; gap: 28px 6vw; align-items: end; padding: clamp(24px, 8vh, 90px) var(--side) clamp(28px, 4vh, 48px); }
+.work h1 { font-size: clamp(33px, 5.4vw, 86px); }
+.work .head p:first-child { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.4; margin-bottom: 20px; max-width: 40ch; }
+.work > video { width: min(100% - var(--pad) * 2, 1240px); height: auto; margin: 0 auto; border-radius: 14px; }
+.story { padding: clamp(44px, 8vh, 96px) var(--side); display: grid; grid-template-columns: 1.45fr 1fr; gap: 48px 6vw; }
+.story h2 { font-size: 22px; font-stretch: 106%; letter-spacing: -0.01em; margin-bottom: 8px; }
+.story > div p { font-size: 19px; line-height: 1.55; max-width: 60ch; }
+.story > div p + h2 { margin-top: 34px; }
+.story dl { margin-bottom: 30px; }
+.story dl div { padding: 13px 0; border-top: 1px solid var(--faint); }
+.story dt { font-size: 16px; }
+.story dd { font-size: 25px; font-weight: 600; font-stretch: 108%; letter-spacing: -0.015em; line-height: 1.2; }
+.next { display: block; padding: clamp(32px, 7vh, 72px) var(--side); background: var(--room); color: var(--ink); text-decoration: none; }
+.next span { display: block; font-size: 17px; margin-bottom: 8px; }
+.next b { display: block; font-size: clamp(28px, 4.3vw, 64px); font-weight: 620; font-stretch: 112%; letter-spacing: -0.022em; line-height: 1.05; overflow-wrap: anywhere; }
+.next:hover b { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
+.next:focus-visible { outline-offset: -8px; }
+
+/* La galería en 3D (.stage): el lienzo va detrás de todo y el texto queda encima.
+   Hasta que la escena está lista (.live), la primera pantalla espera en el lugar que va a ocupar en la cinta. */
+.stage:not(.live) { background: linear-gradient(var(--night), var(--tide) 62%, #07333c) fixed; }
+.stage { overscroll-behavior-x: none; } /* arrastrar de costado mueve la cinta, no vuelve a la página anterior */
+.stage body { background: none; }
+.stage .land, .stage .rows .screen { display: none; }
+#scene { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+.live #scene { opacity: 1; }
+
+.stage .home { position: fixed; inset: 0; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto; gap: 0 10px; align-items: end; padding: var(--pad); padding-bottom: calc(var(--pad) + 30px); touch-action: pinch-zoom; user-select: none; cursor: grab; }
+.stage .home:active { cursor: grabbing; }
+.stage .reel { grid-area: 2 / 1; display: grid; align-items: end; overflow: visible; padding: 0; }
+.stage .reel li { grid-area: 1 / 1; width: auto; margin: 0; opacity: 0; pointer-events: none; transition: opacity 0.28s; }
+.stage .reel li.here, .stage:not(.live) .reel li:first-child { opacity: 1; pointer-events: auto; transition: opacity 0.45s 0.1s; }
+.stage .reel a { display: grid; grid-template: auto auto / minmax(0, 1fr) auto; column-gap: 40px; }
+.stage .reel h2 { margin: 0; max-width: 21ch; font-size: clamp(30px, 4.3vw, 66px); line-height: 1.03; }
+.stage .reel p { margin-top: 12px; font-size: clamp(17px, 1.35vw, 20px); }
+.stage .reel .button { grid-area: 1 / 2 / span 2; align-self: end; display: block; white-space: nowrap; }
+/* Donde va la pantalla del centro: tapa su dibujo en la escena, así el link también es la pantalla. */
+.stage .reel .screen { position: absolute; left: 50%; top: 40%; width: min(50vw, 82vh); aspect-ratio: 1.6; translate: -50% -50%; box-shadow: none; transition: opacity 0.5s 0.1s; }
+.live .reel .screen { opacity: 0; }
+.stage .controls { grid-area: 2 / 2; flex-wrap: nowrap; padding: 0; }
+.stage .ticks { position: absolute; left: calc(var(--pad) - 4px); bottom: calc(var(--pad) - 16px); margin: 0; }
+
+.stage .hero { min-height: calc(100vh - 90px); }
+.stage .story { background: var(--room); }
+
+/* De una página a otra: el texto se va, la escena sigue y el texto nuevo llega. */
+.stage main > * { transition: opacity 0.18s; }
+.leaving main > *, .stage .coming > * { opacity: 0; }
+.stage .opening > video { visibility: hidden; } /* ese lugar lo ocupa la escena hasta que la pantalla termina de abrirse */
+.stage main:not(.coming) > * { transition-duration: 0.35s; }
+
+/* La página que no está */
+.lost { padding: 16vh var(--pad); min-height: 100svh; }
+.lost > .land { height: 56%; }
+.lost h1 { font-size: clamp(72px, 14vw, 180px); }
+.lost div { margin-top: 30px; }
+.lost h2 { font-size: 26px; margin-bottom: 14px; }
+
+/* Angosta. Un teléfono acostado no lo es: va con la disposición de las anchas. El mismo corte está en player.ts. */
+@media (max-width: 760px) and (min-height: 521px), (max-width: 560px), (max-aspect-ratio: 95/100) {
+  body { font-size: 16px; }
+  .brand span { display: none; }
+  nav { gap: 0; margin-right: -9px; }
+  nav a { padding: 10px 9px; }
+  .home > .land { height: 44%; }
+  .controls { justify-content: center; }
+  .rows { width: 100%; }
+  .rows i, .rows .screen, .list .controls { display: none; }
+  .hero { min-height: 0; }
+  .hero { justify-content: flex-start; padding-bottom: 270px; }
+  .hero .land { aspect-ratio: auto; height: 300px; object-position: 78% 100%; }
+  .note { align-self: stretch; max-width: none; margin-top: 34px; padding: 0; background: none; }
+  .list > .land { opacity: 0.25; }
+  .stage .home { grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); gap: 18px 0; }
+  .stage .reel a { grid-template-columns: minmax(0, 1fr); }
+  .stage .reel .screen { top: 34.5%; width: min(84vw, 82vh); aspect-ratio: 1.25; }
+  .stage .reel .button { grid-area: auto; position: absolute; left: var(--pad); bottom: calc(var(--pad) + 30px); padding-inline: 16px; }
+  .stage .controls { grid-area: 3 / 1; justify-self: end; }
+  .stage .ticks { left: 0; right: 0; justify-content: center; }
+  .stage .hero { min-height: 100vh; }
+  .work .head, .story { grid-template-columns: minmax(0, 1fr); }
+  .story > div p { font-size: 17px; }
+}
+
+/* Un teléfono acostado: el nombre va en un renglón, para que no tape la cinta. */
+@media (max-height: 520px) and (min-aspect-ratio: 95/100) {
+  .stage .home { padding-bottom: var(--pad); }
+  .stage .reel h2 { max-width: none; font-size: 25px; }
+  .stage .reel p { margin-top: 5px; font-size: 16px; line-height: 1.35; }
+  .stage .ticks { display: none; }
+}
+@media (max-height: 520px) and (max-width: 560px) {
+  .stage .reel .button { display: none; } /* no entra: el nombre entero es el link */
+}
+
+@media (max-aspect-ratio: 95/100), (max-width: 760px) {
+  .facts section { grid-template-columns: minmax(0, 1fr); }
+  .facts .entries > li { grid-template: "when" "role" "place" "tasks" / minmax(0, 1fr); }
+  .facts .when { padding-bottom: 4px; }
+}
+@media screen and (max-width: 640px) {
+  .cv section { grid-template-columns: minmax(0, 1fr); }
+  .cv .entries > li { grid-template: "role" "place" "when" "tasks" / minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  header { flex-wrap: wrap; gap: 14px 12px; }
+  nav a { padding: 9px 6px; }
+  nav { margin-inline: -6px; }
+}
+@media (max-width: 350px) {
+  .stage .reel .button { display: none; }
+}
+
+/* El CV impreso: una hoja A4, solo con lo que se lee. Nada va ubicado a mano (`position`): el navegador lo escribiría al final
+   del PDF, y los programas que leen un CV lo encontrarían lejos de su lugar. `--fit` lo achica scripts/cv.ts si no entra. */
+@media print {
+  @page { size: A4; margin: 12mm 15mm; }
+  body { display: block; min-height: 0; }
+  header, .skip, .cv .button { display: none; }
+  .cv { width: auto; margin: 0; zoom: var(--fit, 0.76); }
+  .cv section { margin-top: 15px; padding-top: 14px; }
+  .cv .entries, .projects { gap: 11px; }
+  .cv li { break-inside: avoid; }
+  .cv section p + p { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01s !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}

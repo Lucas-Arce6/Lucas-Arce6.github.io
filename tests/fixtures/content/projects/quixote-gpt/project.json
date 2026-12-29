@@ -1,0 +1,35 @@
+{
+  "published": "2026-12-22",
+  "color": "#7b2820",
+  "demo": "https://lucas-arce6.github.io/quixote-gpt/",
+  "code": "https://github.com/Lucas-Arce6/quixote-gpt",
+  "stack": ["Python", "PyTorch", "FastAPI", "JavaScript", "Docker", "GitHub Actions"],
+  "en": {
+    "title": "Which letter comes next?",
+    "result": "A small GPT that read one book and guesses 67 of every 100 letters.",
+    "topic": "GPT from scratch",
+    "what": "Type the start of a sentence and the page shows which letters the model expects next, how sure it is and where it looked. Then it keeps writing on its own, in English or in Spanish.",
+    "how": "A GPT built from scratch in PyTorch and trained on Don Quixote for 14 minutes on my own graphics card. A FastAPI server sends each letter to the page as it comes out.",
+    "found": "The free server has a tenth of a processor, and at first it wrote 2 letters per second. Keeping the model’s notes between letters (a KV cache) and a faster search through the book took it to about 22.",
+    "facts": [
+      ["Parameters", "10.8 million"],
+      ["Training", "14 min, RTX 2060"],
+      ["Letters guessed", "67 of 100"],
+      ["Looking only at the last letter", "30 of 100"]
+    ]
+  },
+  "es": {
+    "title": "¿Qué letra sigue?",
+    "result": "Un GPT chico que leyó un solo libro y acierta 67 de cada 100 letras.",
+    "topic": "GPT desde cero",
+    "what": "Escribís el comienzo de una frase y la página muestra qué letras espera el modelo, qué tan seguro está y dónde miró. Después sigue escribiendo solo, en castellano o en inglés.",
+    "how": "Un GPT armado desde cero en PyTorch y entrenado con el Quijote durante 14 minutos en mi propia placa de video. Un servidor FastAPI manda cada letra a la página a medida que sale.",
+    "found": "El servidor gratis tiene un décimo de procesador, y al principio escribía 2 letras por segundo. Guardar las notas del modelo entre letra y letra (una KV cache) y buscar más rápido en el libro lo llevó a unas 22.",
+    "facts": [
+      ["Parámetros", "10,8 millones"],
+      ["Entrenamiento", "14 min, RTX 2060"],
+      ["Letras acertadas", "67 de 100"],
+      ["Mirando solo la última letra", "30 de 100"]
+    ]
+  }
+}

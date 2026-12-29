@@ -1,0 +1,35 @@
+{
+  "published": "2026-12-11",
+  "color": "#d9772a",
+  "demo": "https://lucas-arce6.github.io/digit-lens/",
+  "code": "https://github.com/Lucas-Arce6/digit-lens",
+  "stack": ["Python", "PyTorch", "FastAPI", "SQL", "JavaScript", "Docker", "GitHub Actions"],
+  "en": {
+    "title": "Draw a digit, see what the network sees",
+    "result": "It reads 88 of 100 digits in my own handwriting.",
+    "topic": "Computer vision",
+    "what": "Draw a digit and watch a neural network read it: the tiny image it receives, how sure it is about each number and every filter that lights up.",
+    "how": "A convolutional network in PyTorch with 20,490 weights, trained in 41 seconds. The page sends your strokes, and the server redraws them the way the network learned to see them.",
+    "found": "Preparing the drawing matters more than the network. The same small digit in a corner is read right 99% of the time, or 7% if that step is skipped.",
+    "facts": [
+      ["Standard test (MNIST)", "99.15%"],
+      ["My own handwriting", "88 of 100"],
+      ["Weights", "20,490"],
+      ["Training", "41 s, RTX 2060"]
+    ]
+  },
+  "es": {
+    "title": "Dibujá un número y mirá lo que ve la red",
+    "result": "Lee 88 de 100 números de mi propia letra.",
+    "topic": "Visión por computadora",
+    "what": "Dibujás un número y ves cómo lo lee una red neuronal: la imagen mínima que recibe, qué tan segura está de cada número y cada filtro que se enciende.",
+    "how": "Una red convolucional en PyTorch con 20.490 pesos, entrenada en 41 segundos. La página manda tus trazos y el servidor los redibuja como la red aprendió a verlos.",
+    "found": "Preparar el dibujo importa más que la red. El mismo número chico en una esquina se lee bien el 99% de las veces, o el 7% si se saltea ese paso.",
+    "facts": [
+      ["Examen estándar (MNIST)", "99,15%"],
+      ["Mi propia letra", "88 de 100"],
+      ["Pesos", "20.490"],
+      ["Entrenamiento", "41 s, RTX 2060"]
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "work",
+  "start": "2026-02",
+  "end": null,
+  "place": "VCP",
+  "en": {
+    "role": "Sales associate and cashier",
+    "points": [
+      "Stock control and invoice entry in the management system.",
+      "Online store, social media and customer service."
+    ]
+  },
+  "es": {
+    "role": "Vendedor y cajero",
+    "points": [
+      "Control de stock y carga de facturas en el sistema de gestión.",
+      "Tienda online, redes sociales y atención al cliente."
+    ]
+  }
+}

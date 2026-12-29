@@ -1,0 +1,26 @@
+name: links
+
+# Una vez por semana mira que anden las demos, los repos y los perfiles que enlaza el sitio. Si uno se cae, GitHub avisa por
+# mail. Va aparte de las pruebas: un sitio ajeno caído no tiene que frenar un cambio.
+# GitHub lo apaga solo si el repo pasa 60 días sin cambios, y avisa: se prende de nuevo en Actions → links.
+on:
+  schedule:
+    - cron: "17 11 * * 1"  # lunes, 8:17 de Argentina
+  pull_request:
+    paths: ["content/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38  # v6.5.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run links

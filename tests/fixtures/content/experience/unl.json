@@ -1,0 +1,18 @@
+{
+  "kind": "study",
+  "start": "2024",
+  "end": "2026",
+  "place": "Universidad Nacional del Litoral",
+  "en": {
+    "role": "Artificial Intelligence Engineering, two years (not finished)",
+    "points": [
+      "Passed Programming I, Object-Oriented Programming, Cyber-Physical Systems and Introduction to AI."
+    ]
+  },
+  "es": {
+    "role": "Ingeniería en Inteligencia Artificial, dos años (sin terminar)",
+    "points": [
+      "Aprobé Programación I, Programación Orientada a Objetos, Sistemas Ciberfísicos e Introducción a la IA."
+    ]
+  }
+}

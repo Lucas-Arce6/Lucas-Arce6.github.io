@@ -1,0 +1,24 @@
+{
+  "kind": "work",
+  "start": "2026",
+  "end": null,
+  "place": "TallyParcel",
+  "link": "https://tallyparcel.com",
+  "stack": ["Python", "SQL", "PostgreSQL", "Cloudflare"],
+  "en": {
+    "role": "Founder and head of product",
+    "points": [
+      "Software that audits UPS, FedEx and DHL invoices and finds overcharges.",
+      "Built with Claude Code in phases: spec, plan and review.",
+      "More than 890 automated tests, with reports in PDF and Excel."
+    ]
+  },
+  "es": {
+    "role": "Fundador y director de producto",
+    "points": [
+      "Software que audita facturas de UPS, FedEx y DHL y encuentra cobros de más.",
+      "Hecho con Claude Code por fases: especificación, plan y revisión.",
+      "Más de 890 tests automáticos, con reportes en PDF y Excel."
+    ]
+  }
+}

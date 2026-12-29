@@ -1,0 +1,35 @@
+{
+  "published": "2026-12-15",
+  "color": "#14539c",
+  "demo": "https://lucas-arce6.github.io/rl-vs-evolution-cars/",
+  "code": "https://github.com/Lucas-Arce6/rl-vs-evolution-cars",
+  "stack": ["Python", "PyTorch", "Stable-Baselines3", "Gymnasium", "NumPy", "Pygame", "WebAssembly", "GitHub Actions"],
+  "en": {
+    "title": "Evolution races reinforcement learning",
+    "result": "After 20 hours of driving each: 5.11 laps against 5.08.",
+    "topic": "Reinforcement learning",
+    "what": "The same car, with the same brain of 74 numbers, learns to drive in two ways: by reward and by evolution. Then the two winners race each other.",
+    "how": "One side is PPO from Stable-Baselines3, the other is a genetic algorithm in NumPy. Both got 20 hours of driving, three runs each and the same exam.",
+    "found": "Evolution finished its first lap with a tenth of the driving. After 20 hours they almost tie, and in a race with a faster car both crashed in the same corner.",
+    "facts": [
+      ["Evolution", "5.11 laps in 45 s"],
+      ["PPO", "5.08 laps in 45 s"],
+      ["First full lap, evolution", "0.15 h of driving"],
+      ["First full lap, PPO", "1.42 h of driving"]
+    ]
+  },
+  "es": {
+    "title": "La evolución corre contra el aprendizaje por refuerzo",
+    "result": "Tras 20 horas de manejo cada uno: 5,11 vueltas contra 5,08.",
+    "topic": "Aprendizaje por refuerzo",
+    "what": "El mismo auto, con el mismo cerebro de 74 números, aprende a manejar de dos maneras: por premios y por evolución. Después los dos ganadores corren entre sí.",
+    "how": "De un lado está PPO, de Stable-Baselines3; del otro, un algoritmo genético en NumPy. Los dos tuvieron 20 horas de manejo, tres corridas cada uno y el mismo examen.",
+    "found": "La evolución completó su primera vuelta con un décimo del manejo. A las 20 horas casi empatan, y en una carrera con un auto más rápido los dos chocaron en la misma curva.",
+    "facts": [
+      ["Evolución", "5,11 vueltas en 45 s"],
+      ["PPO", "5,08 vueltas en 45 s"],
+      ["Primera vuelta, evolución", "0,15 h de manejo"],
+      ["Primera vuelta, PPO", "1,42 h de manejo"]
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "published": "2026-12-07",
+  "color": "#2f4c27",
+  "demo": "https://lucas-arce6.github.io/neuroevolution-cars/",
+  "code": "https://github.com/Lucas-Arce6/neuroevolution-cars",
+  "stack": ["Python", "NumPy", "Pygame", "WebAssembly", "GitHub Actions"],
+  "en": {
+    "title": "200 cars learn to drive",
+    "result": "By generation 20, 155 of 200 finish a lap.",
+    "topic": "Genetic algorithm",
+    "what": "200 cars start with random brains and crash within seconds. The best ones pass on what worked, and the group learns to drive one generation at a time.",
+    "how": "Each brain is a network of 74 numbers that reads five distance sensors and its own speed. The network and the genetic algorithm are built from scratch in NumPy, and the page runs the real Python code in your browser.",
+    "found": "A faster champion can be a worse driver. The one from generation 29 wins on its own track and crashes after 6.5 seconds on one it never saw. The one from generation 17 drives the whole run.",
+    "facts": [
+      ["Finish a lap, generation 1", "0 of 200"],
+      ["Finish a lap, generation 20", "155 of 200"],
+      ["Size of each brain", "74 numbers"],
+      ["AI libraries", "None, only NumPy"]
+    ]
+  },
+  "es": {
+    "title": "200 autos aprenden a manejar",
+    "result": "En la generación 20, 155 de 200 completan una vuelta.",
+    "topic": "Algoritmo genético",
+    "what": "200 autos arrancan con cerebros al azar y chocan en segundos. Los mejores pasan lo que les funcionó, y el grupo aprende a manejar de a una generación.",
+    "how": "Cada cerebro es una red de 74 números que lee cinco sensores de distancia y su propia velocidad. La red y el algoritmo genético están hechos desde cero en NumPy, y la página corre el código Python real en tu navegador.",
+    "found": "Un campeón más rápido puede manejar peor. El de la generación 29 gana en su pista y choca a los 6,5 segundos en una que nunca vio. El de la generación 17 la maneja entera.",
+    "facts": [
+      ["Completan una vuelta, generación 1", "0 de 200"],
+      ["Completan una vuelta, generación 20", "155 de 200"],
+      ["Tamaño de cada cerebro", "74 números"],
+      ["Librerías de IA", "Ninguna, solo NumPy"]
+    ]
+  }
+}
