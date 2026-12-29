@@ -259,6 +259,31 @@ describe.concurrent("de una página a otra", () => {
     }, { width: 390, height: 844 });
   });
 
+  test("si el equipo se traba apenas llega la página, y la escena ya no se movía, también", async () => {
+    await visit("/", async (page) => {
+      await click(page, "[data-pause]");
+      await still(page);
+      // La página tarda en bajar, y mientras tanto no se dibuja nada. Cuando llega, el navegador pasa un rato sin dar
+      // cuadros (la placa está ocupada): el primero que da ya es el del final.
+      await page.run(`(() => {
+        const [ask, next] = [self.fetch, self.requestAnimationFrame.bind(self)];
+        self.fetch = (...what) => new Promise((done) => setTimeout(done, 700)).then(() => ask(...what));
+        let until = 0;
+        self.requestAnimationFrame = (draw) => next(function wait(now) { performance.now() < until ? next(wait) : draw(now); });
+        new MutationObserver((_, watch) => {
+          if (!document.querySelector("main.list")) return;
+          watch.disconnect();
+          until = performance.now() + 1500; // más que cualquiera de los movimientos
+        }).observe(document.body, { childList: true });
+      })()`);
+      await click(page, 'nav a[href="/list/"]');
+      await page.until(`document.querySelector("main.list")`);
+      const left = await still(page);
+      await page.run(`dispatchEvent(new Event("resize"))`); // obliga a dibujar de nuevo
+      expect(await still(page) === left, "la cinta quedaba dibujada detrás de la lista").toBe(true);
+    }, { width: 390, height: 844 });
+  });
+
   test("Ctrl y click, y los links de afuera, hacen lo de siempre", async () => {
     await visit("/", async (page) => {
       await page.run(`addEventListener("click", (event) => { self.stopped = event.defaultPrevented; event.preventDefault(); })`);

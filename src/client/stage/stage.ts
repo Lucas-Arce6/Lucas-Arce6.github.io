@@ -329,11 +329,13 @@ export function raise(fall: () => void): () => void {
 
   // ---- Cuadro a cuadro
   let awake = 0; // hasta cuándo hay que dibujar aunque nada se mueva
+  let called = false; // alguien pidió un cuadro: se dibuja aunque el navegador lo dé tarde, con ese plazo ya vencido
   let before = performance.now();
   let sharp = Math.max(0, SHARPNESS.findIndex((one) => one <= Math.max(devicePixelRatio, 0.75)));
   const pace = createPace((self as { patience?: number }).patience); // los tests corren sin placa de video: esperan más
 
   function wake(ms = 200): void {
+    called = true;
     awake = Math.max(awake, performance.now() + ms);
   }
 
@@ -379,6 +381,7 @@ export function raise(fall: () => void): () => void {
     const ms = now - before;
     const seconds = Math.min(0.1, ms / 1000);
     before = now;
+    const travelling = tweens.busy; // antes del paso: en un equipo trabado, un solo paso puede ser el viaje entero
     tweens.step(now);
     if (wheel && now - wheel.at > WHEEL.quiet) {
       ribbon.target = rest(wheel.from, ribbon.target);
@@ -400,9 +403,10 @@ export function raise(fall: () => void): () => void {
     if (active) film();
 
     const alive = !playback.paused && showing();
-    const moving = tweens.busy || ribbon.pos !== ribbon.target || Math.abs(ribbon.speed) > 0.001 || held !== null || now < awake;
+    const moving = called || travelling || ribbon.pos !== ribbon.target || Math.abs(ribbon.speed) > 0.001 || held !== null || now < awake;
     const landing = moved && !moving; // lo último que se movía llegó recién: falta dibujar cómo quedó
     moved = moving;
+    called = false;
     if (!alive && !moving && !landing) {
       drawn = false;
       return true;
