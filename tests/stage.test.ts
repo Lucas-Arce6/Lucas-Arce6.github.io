@@ -356,7 +356,12 @@ describe.concurrent("de una página a otra", () => {
       await page.until(OPEN(following));
       expect(await page.run(`[self.pictures["${following}"], self.film.currentSrc.includes("${following}-clip.es")]`)).toEqual(["es", true]);
       await click(page, 'header a[href="/es/"]');
-      await page.until(`document.querySelector("main.home:not(.coming)") && ${showing("es")} && self.film.currentSrc.includes("${following}-clip.es")`);
+      await page.until(`document.querySelector("main.home:not(.coming)") && self.film.currentSrc.includes("${following}-clip.es")`);
+      // La que quedó atrás de todo no se dibuja, y su imagen nueva sube recién cuando aparece: hay que dar la vuelta entera.
+      for (const id of await page.run<string[]>(`[...document.querySelectorAll("[data-tick]")].map((one) => one.dataset.tick)`)) {
+        await click(page, `[data-tick="${id}"]`);
+        await page.until(`${HERE} === "${id}" && self.pictures["${id}"] === "es"`, `ver ${id} en castellano`);
+      }
       expect(await same(page)).toBe(true);
     }, { ...SMALL, before: watch });
   });
