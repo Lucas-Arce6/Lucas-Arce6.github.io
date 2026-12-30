@@ -10,7 +10,9 @@ div {
 .film { position: relative; height: 100%; container-type: inline-size; }
 /* Un marco del color del proyecto: hay demos con el mismo fondo que su grabación, y esto no es para tocar */
 .film::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--room); pointer-events: none; }
-.film > :is(video, img) { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: 0 0; }
+/* La demo puede decir cuánto mide la grabación (--film-height), para que caiga justo sobre lo que viene
+   después aunque los renglones de abajo ocupen más o menos. Si no dice nada, llena lo que queda. */
+.film > :is(video, img) { flex: 1; min-height: var(--film-height, 0); max-height: var(--film-height, none); width: 100%; object-fit: cover; object-position: 0 0; }
 section { position: relative; box-sizing: border-box; flex: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding: 13px 18px 15px; }
 p { margin: 0; }
 .left { font-weight: 400; font-variant-numeric: tabular-nums; }

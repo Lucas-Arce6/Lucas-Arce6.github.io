@@ -175,6 +175,14 @@ describe("la espera", () => {
       expect(await page.run(`${WAIT}.querySelector("i").style.scale`), "la línea nunca llega al final sola").toMatch(/^0\.9\d* 1$/);
     }));
 
+  test("si la demo dice cuánto mide la grabación, mide eso y arranca donde el lugar", () =>
+    visit(SIZES.compu, "/quixote-gpt/", async (page) => {
+      await page.run(`document.querySelector("#box").style.setProperty("--film-height", "150px"); true`);
+      await page.run(start());
+      expect(await page.run(`${WAIT}.querySelector("video").getBoundingClientRect().height`)).toBe(150);
+      expect(await page.run(`${WAIT}.querySelector("video").getBoundingClientRect().top === document.querySelector("#box").getBoundingClientRect().top`)).toBe(true);
+    }));
+
   test("cuando la demo está, se va y se ve la demo", () =>
     visit(SIZES.compu, "/quixote-gpt/", async (page) => {
       await page.run(start());
