@@ -70,5 +70,5 @@ un sorteo, la que salió queda en rojo arriba y debajo se ven las que perdieron.
 
 ### Cierre
 - [x] Tests del proyecto, `ruff`, revisión independiente y arreglos.
-- [ ] Mostrárselo a Lucas andando. Con su OK: la imagen para compartir, el GIF del README y el video del portfolio nuevos, el pull
+- [x] Mostrárselo a Lucas andando. Con su OK: la imagen para compartir, el GIF del README y el video del portfolio nuevos, el pull
   request de la demo, y mirarla online.

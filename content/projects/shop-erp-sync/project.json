@@ -1,0 +1,35 @@
+{
+  "published": "2026-12-29",
+  "color": "#f4cb46",
+  "demo": "https://lucas-arce6.github.io/shop-erp-sync/",
+  "code": "https://github.com/Lucas-Arce6/shop-erp-sync",
+  "stack": ["Python", "FastAPI", "SQL", "PostgreSQL", "WooCommerce", "Odoo", "React", "TypeScript", "Docker", "GitHub Actions"],
+  "en": {
+    "title": "An outage that loses no orders",
+    "result": "Three days of sales with failures: 594 orders, none lost, none duplicated.",
+    "topic": "Systems integration",
+    "what": "Someone buys in the online shop and the order reaches the warehouse program on its own, in seconds. Stock, prices and shipments come back. If one side goes down, the orders wait and go in later, once each.",
+    "how": "A Python service sits between WooCommerce and Odoo. It writes every order down in PostgreSQL before doing anything else, keeps trying, and asks a person when it cannot sort something out. The page that shows it live is React and TypeScript.",
+    "found": "Trying again is not enough. A simpler connector that retries still lost 301 orders with the same failures, and loaded 13 twice: the warehouse had saved them, but its answer got lost on the way.",
+    "facts": [
+      ["Orders lost", "0 of 594"],
+      ["Lost by a direct connector", "411 of 599"],
+      ["Checks against the real programs", "33"],
+      ["Running cost", "None, one computer"]
+    ]
+  },
+  "es": {
+    "title": "Un corte que no pierde pedidos",
+    "result": "Tres días de ventas con fallas: 594 pedidos, ninguno perdido ni repetido.",
+    "topic": "Integración de sistemas",
+    "what": "Alguien compra en la tienda online y el pedido llega solo al programa del depósito, en segundos. El stock, los precios y los envíos hacen el camino de vuelta. Si un lado se cae, los pedidos esperan y entran después, una sola vez.",
+    "how": "Un servicio en Python conecta WooCommerce con Odoo. Anota cada pedido en PostgreSQL antes de hacer nada, reintenta, y lo que no puede resolver se lo pasa a una persona. La página que lo muestra en vivo es React y TypeScript.",
+    "found": "Con reintentar no alcanza. Un conector más simple, que reintenta, igual perdió 301 pedidos con las mismas fallas y cargó 13 dos veces: el depósito los había guardado, pero la respuesta se perdió en el camino.",
+    "facts": [
+      ["Pedidos perdidos", "0 de 594"],
+      ["Perdidos por un conector directo", "411 de 599"],
+      ["Pruebas con los programas reales", "33"],
+      ["Costo de uso", "Ninguno, una sola compu"]
+    ]
+  }
+}
