@@ -1,6 +1,6 @@
 {
   "published": "2026-12-27",
-  "color": "#b3200f",
+  "color": "#6b2236",
   "demo": "https://lucas-arce6.github.io/invoice-inbox/",
   "code": "https://github.com/Lucas-Arce6/invoice-inbox",
   "stack": ["Python", "n8n", "FastAPI", "SQL", "PostgreSQL", "Qwen3.5-4B", "React", "TypeScript", "Docker", "GitHub Actions"],
