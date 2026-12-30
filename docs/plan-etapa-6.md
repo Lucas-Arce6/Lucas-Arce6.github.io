@@ -72,3 +72,51 @@ un sorteo, la que salió queda en rojo arriba y debajo se ven las que perdieron.
 - [x] Tests del proyecto, `ruff`, revisión independiente y arreglos.
 - [x] Mostrárselo a Lucas andando. Con su OK: la imagen para compartir, el GIF del README y el video del portfolio nuevos, el pull
   request de la demo, y mirarla online.
+
+## digit-lens
+**Hoy:** toda la pantalla es la hoja cuadriculada y abre vacía: tres cuadros sin nada adentro. Todo va en la misma letra, la
+manuscrita, y lo más importante del proyecto (que el dibujo se recorta, se achica y se centra) está en un renglón de texto.
+
+**La idea:** sala naranja y, al centro, una hoja de cuaderno blanca. Todo se apoya en sus cuadraditos: el lienzo mide 14, cada
+barra vale un 10 % por cuadradito, y los mapas de adentro van a escala (los de 14 × 14 miden la mitad que los de 28 × 28).
+Archivo es la página; la manuscrita (Recursive) queda solo para los números.
+
+**El gesto: la lupa.** Mientras se dibuja, un recuadro sigue al número, y de sus puntas salen dos rayas hasta el cuadro de lo que
+ve la red. Se ve el recorte sin leer nada: con un número chiquito en una esquina, las rayas se abren.
+
+**Al abrir:** se dibuja solo un 9 chico y corrido. Con el círculo, la red dice 0; con el palo, 9. El primer trazo de la persona lo
+borra.
+
+```
+ Dibujá un número                                   Una red neuronal chica lo lee mientras dibujás…
+ ┌─────────────────────────────────────────────────────────────────────────────────────┐
+ │ Un ejemplo   Deshacer Borrar     Lo que ve la red            Su respuesta            │
+ │ ┌───────────────────┐            ┌───────────────────┐       9  Es un 9: 99 %        │
+ │ │                   │     _______│    ▒▓▓▓▒          │       0 ▏                     │
+ │ │  ┌───┐____________│____/       │    ▓▒ ▒▓          │       …                       │
+ │ │  │ 9 │____________│__          │    ▒▓▓▓▓          │       9 ▇▇▇▇▇▇▇▇▇▇            │
+ │ │  └───┘            │  \_________│       ▓▒          │                               │
+ │ └───────────────────┘            └───────────────────┘                               │
+ ├─────────────────────────────────────────────────────────────────────────────────────┤
+ │ Lo que se enciende adentro:  16 lupitas (4 × 4)          32 lupitas (8 × 4)           │
+ └─────────────────────────────────────────────────────────────────────────────────────┘
+ Qué tan bien lee (sobre el naranja)
+```
+
+**Lo que más puede fallar sin que lo note una tarea (Review Focus)**
+1. **El ejemplo no es un dibujo de la persona:** no se guarda, no entra al examen y no pisa lo que alguien ya empezó a dibujar.
+2. **La lupa tiene que decir la verdad:** el recuadro es lo que se recorta, también después de girar el celular o con el preparado
+   apagado (ahí va el lienzo entero).
+3. **El examen no puede mostrar nada de la red,** tampoco la lupa.
+4. **En el celular,** el lienzo, lo que ve la red y la respuesta entran juntos en la primera pantalla.
+5. **Sin la barra, sin servidor o con menos movimiento,** la página está completa.
+
+### Tarea 1: la hoja, la lupa y el ejemplo
+**Archivos:** `app/static/{index.html,styles.css,app.js,fonts/}`, `tests/test_p02_page.py`.
+- [x] Tests en un navegador de verdad (como los de quixote-gpt), y que fallen: el fondo es el color del proyecto, no hay desborde en
+  320, 390, 768 y 1440, todo texto se lee; el ejemplo abre dibujado y el primer trazo lo borra; la lupa une el recorte con la grilla.
+- [x] Implementarlo y mirarlo, también el examen y el boletín, que solo están en la compu. Commit.
+
+### Cierre
+- [x] Tests del proyecto, `ruff`, revisión independiente y arreglos.
+- [x] Mostrárselo a Lucas. Con su OK: imagen para compartir, GIF y capturas del README, video del portfolio, pull request, y mirarla online.
