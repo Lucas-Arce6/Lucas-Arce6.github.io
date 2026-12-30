@@ -120,3 +120,45 @@ borra.
 ### Cierre
 - [x] Tests del proyecto, `ruff`, revisión independiente y arreglos.
 - [x] Mostrárselo a Lucas. Con su OK: imagen para compartir, GIF y capturas del README, video del portfolio, pull request, y mirarla online.
+
+## invoice-inbox
+
+**Qué está mal hoy.** La página es buena pero no es de esta casa: arriba hay cuatro franjas (roja, negra, blanca y celeste) antes de ver una
+factura, el celeste no tiene nada que ver con la sala, y los motivos en bloques rojos gritan más que el papel. En el celular, el papel empieza a
+media pantalla. Y nada une lo que dice la ficha ("el vencimiento") con el lugar del papel donde habría que mirar.
+
+**La idea.** El escritorio es de la gama del lápiz con el que se corrige, pero oscuro y apagado. En el centro hay un solo objeto: la
+**carpeta** rosa (el rosa de las copias en papel carbónico), con la factura abrochada encima y la ficha al lado. A la izquierda, la pila; la que
+está abierta es la solapa de la carpeta.
+
+**El gesto: el lápiz.** Al abrir una factura, el lápiz rodea en el papel lo dudoso y tira una línea desde el círculo hasta su casilla en la ficha.
+Al elegir otro dato, la línea va para allá, y si el lugar no estaba a la vista, el papel se corre solo. Es lo único que se mueve.
+
+| Pieza | Decisión |
+|---|---|
+| Color | Escritorio `#6b2236`, papel `#fff`, carpeta rosa `#f3dbd8`, tinta `#1d1210`, lápiz `#c0282c`, sello azul `#1d3fae`. El primero fue un rojo vivo (`#b3200f`): cansaba la vista. Adentro de la carpeta el rojo sigue queriendo decir una sola cosa: esto hay que mirarlo |
+| Firmar | El botón es del azul del sello: apretarlo es apoyar el sello |
+| Letra | Solo Archivo. Acá no hay nada escrito por un modelo que necesite otra letra: lo que leyó la IA son datos en casillas |
+| Arriba | En la demo, el título dice de qué se trata ("La IA lee la factura. La firma una persona.") y al lado, qué probar con la que está abierta. Que es una grabación se dice ahí mismo, sin franja aparte. En la bandeja de verdad, el título es "Bandeja de facturas" y nada más |
+| Computadora | Pila, papel y ficha en una pantalla. El papel ocupa el alto que hay y se lee: no se achica, se corre |
+| Entre 900 y 1240 | La pila es una fila arriba; papel y ficha, uno al lado del otro |
+| Celular | La fila, y la carpeta de borde a borde: el papel de cerca, siempre a la vista, y abajo la ficha. Sin línea: el dato y su lugar están pegados |
+
+**Lo que no se toca:** qué se puede firmar y qué no, los textos de los controles, la grabación, la API y el circuito.
+
+**Cómo se prueba**
+1. **La línea va de verdad del dato a su casilla,** medida en un Chrome: con cada duda de la muestra, al correr el papel y al cambiar el tamaño.
+2. **Se puede hacer todo:** corregir y firmar la 16 con el teclado, rechazar la 19, y que aparezca el sello.
+3. **Nada se sale** en 320, 390, 768, 1024, 1366 y 1440, en los dos idiomas; todo texto se lee sobre su fondo; los botones entran en un dedo.
+4. **La bandeja de verdad** (sin la demo) y la demo sin la barra están completas.
+5. **Con menos movimiento** no se dibuja nada de a poco: ya está dibujado.
+
+### Tarea 1: la carpeta, la pila y el lápiz
+**Archivos:** `web/src/{App,Sheet,InvoicePage,InvoiceForm,List,Tie,recorded}.tsx`, `styles.css`, `words.*.ts`, `web/tests/{chrome,screen.test}.ts`.
+- [x] Tests en un navegador de verdad que fallan: la línea, los tamaños, el contraste, firmar y rechazar.
+- [x] Implementarlo y mirarlo, en compu y celular, en los dos idiomas, y con la API de verdad. Commit.
+
+### Cierre
+- [x] README, imagen para compartir y video del portfolio con el diseño nuevo.
+- [x] Tests del proyecto, `ruff`, revisión independiente y arreglos.
+- [x] Mostrársela a Lucas. Con su OK: pull request y mirarla online.

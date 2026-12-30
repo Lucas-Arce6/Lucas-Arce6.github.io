@@ -72,7 +72,7 @@ La base: verde petróleo, líneas de aguamarina a naranja y letra Archivo. Cada 
 | --- | --- | --- |
 | Base del sitio | Petróleo #052a33 y #0b4a52 | #f3fbf7 |
 | quixote-gpt | Bordó #7b2820 | Claro |
-| invoice-inbox | Rojo #b3200f | Claro |
+| invoice-inbox | Vino #6b2236 | Claro |
 | rl-vs-evolution-cars | Azul #14539c | Claro |
 | neuroevolution-cars | Verde #2f4c27 | Claro |
 | digit-lens | Naranja #d9772a | Oscuro |
